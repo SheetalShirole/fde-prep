@@ -8,7 +8,17 @@ def fizzbuzz(n: int) -> list[str]:
     Any other number is the number as a string.
     Java note: range(1, n + 1) stops before its second argument.
     """
-    raise NotImplementedError
+    result: list[str] = []
+    for i in range(1, n + 1):
+        if i % 3 == 0 and i % 5 == 0:
+            result.append("FizzBuzz")
+        elif i % 3 == 0:
+            result.append("Fizz")
+        elif i % 5 == 0:
+            result.append("Buzz")
+        else:
+            result.append(str(i))
+    return result
 
 
 def grade(score: int) -> str:
@@ -17,4 +27,15 @@ def grade(score: int) -> str:
     Raise ValueError if the score is not between 0 and 100.
     Java note: it is `elif`, and you can chain comparisons: 0 <= score <= 100.
     """
-    raise NotImplementedError
+    if score < 0 or score > 100:
+        raise ValueError("Score must be between 0 and 100")
+    elif score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    elif score >= 60:
+        return "D"
+    else:
+        return "F"
