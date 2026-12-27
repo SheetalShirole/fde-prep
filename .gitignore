@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# A second clone of this repo that sits inside it
+/fde-prep/

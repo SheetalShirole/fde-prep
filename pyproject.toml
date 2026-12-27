@@ -1,0 +1,16 @@
+[project]
+name = "fde-prep"
+version = "0.1.0"
+description = "Forward Deployed Engineer prep: exercises and study log"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["exercises"]
+addopts = "--import-mode=importlib"

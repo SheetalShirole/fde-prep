@@ -1,0 +1,22 @@
+"""Tuesday: collections.
+
+A transaction is a dict: {"amount": 12.5, "category": "food"}
+"""
+
+
+def totals_plain(transactions: list[dict]) -> dict[str, float]:
+    """Total amount per category, using a plain dict.
+
+    Hint: totals.get(key, 0) is Java's getOrDefault.
+    """
+    raise NotImplementedError
+
+
+def totals_defaultdict(transactions: list[dict]) -> dict[str, float]:
+    """The same result, using collections.defaultdict."""
+    raise NotImplementedError
+
+
+def large_amounts(transactions: list[dict]) -> list[float]:
+    """The amounts over 100, in order, using a list comprehension."""
+    raise NotImplementedError
