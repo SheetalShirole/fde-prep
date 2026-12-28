@@ -9,7 +9,12 @@ def totals_plain(transactions: list[dict]) -> dict[str, float]:
 
     Hint: totals.get(key, 0) is Java's getOrDefault.
     """
-    raise NotImplementedError
+    result: dict[str, float] = {}
+    for transaction in transactions:
+        amount = transaction["amount"]
+        category = transaction["category"]
+        result[category] = result.get(category, 0) + amount
+    return result
 
 
 def totals_defaultdict(transactions: list[dict]) -> dict[str, float]:
