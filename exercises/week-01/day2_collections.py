@@ -3,6 +3,8 @@
 A transaction is a dict: {"amount": 12.5, "category": "food"}
 """
 
+from collections import defaultdict
+
 
 def totals_plain(transactions: list[dict]) -> dict[str, float]:
     """Total amount per category, using a plain dict.
@@ -19,9 +21,14 @@ def totals_plain(transactions: list[dict]) -> dict[str, float]:
 
 def totals_defaultdict(transactions: list[dict]) -> dict[str, float]:
     """The same result, using collections.defaultdict."""
-    raise NotImplementedError
+    result: defaultdict[str, float] = defaultdict(float)
+    for transaction in transactions:
+        amount = transaction["amount"]
+        category = transaction["category"]
+        result[category] += amount
+    return result
 
 
 def large_amounts(transactions: list[dict]) -> list[float]:
     """The amounts over 100, in order, using a list comprehension."""
-    raise NotImplementedError
+    return [transaction["amount"] for transaction in transactions if transaction["amount"] > 100]
